@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise ❤️</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+  }
+
+  .box {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    width: 320px;
+  }
+
+  h1 { color: #ff4e50; }
+  p { color: #555; }
+
+  button {
+    margin: 10px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4e50;
+    color: white;
+    cursor: pointer;
+  }
+
+  button:hover { background: #ff1c1c; }
+
+  .hidden { display: none; }
+
+  .emoji { font-size: 40px; }
+</style>
+</head>
+<body>
+
+<div class="box" id="page1">
+  <h1>Heyyy 👀</h1>
+  <p>I got a surprise for you... click one option 💌</p>
+  <button onclick="goNo1()">No</button>
+  <button onclick="goYes1()">Yes</button>
+</div>
+
+<div class="box hidden" id="no1">
+  <div class="emoji">😠</div>
+  <p>How dare you 😤</p>
+  <button onclick="goBack1()">Go Back</button>
+</div>
+
+<div class="box hidden" id="page2">
+  <h1>Waittt 😏</h1>
+  <p>Do you love me? 💖</p>
+  <button onclick="goNo2()">No</button>
+  <button onclick="goYes2()">Yes</button>
+</div>
+
+<div class="box hidden" id="no2">
+  <div class="emoji">😭</div>
+  <p>That hurt... try again 💔</p>
+  <button onclick="goBack2()">Go Back</button>
+</div>
+
+<div class="box hidden" id="yes2">
+  <h1>YAYYYYYY!!! 💃</h1>
+  <p>Here’s a surprise for you 🎁</p>
+  <button onclick="showFinal()">Open it</button>
+</div>
+
+<div class="box hidden" id="final">
+  <h1>Happy Birthday My Love 💖</h1>
+  <p>💐💐💐💐💐</p>
+  <p>You mean the world to me 💕</p>
+  <p>Forever yours 💫</p>
+</div>
+
+<script>
+function hideAll() {
+  document.querySelectorAll('.box').forEach(el => el.classList.add('hidden'));
+}
+
+function goYes1() {
+  hideAll();
+  document.getElementById('page2').classList.remove('hidden');
+}
+
+function goNo1() {
+  hideAll();
+  document.getElementById('no1').classList.remove('hidden');
+}
+
+function goBack1() {
+  hideAll();
+  document.getElementById('page1').classList.remove('hidden');
+}
+
+function goYes2() {
+  hideAll();
+  document.getElementById('yes2').classList.remove('hidden');
+}
+
+function goNo2() {
+  hideAll();
+  document.getElementById('no2').classList.remove('hidden');
+}
+
+function goBack2() {
+  hideAll();
+  document.getElementById('page2').classList.remove('hidden');
+}
+
+function showFinal() {
+  hideAll();
+  document.getElementById('final').classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
